@@ -4,8 +4,8 @@ import java.util.Random;
 import java.util.Scanner;
 
 /**
- * Jeu du nombre mystere - Etape 2.
- * Boucle de jeu : le joueur propose jusqu'a trouver, avec les indices plus / moins.
+ * Jeu du nombre mystere - Etape 3.
+ * Ajout d'un compteur d'essais affiche en fin de partie.
  *
  * @author Thibaud Elsen
  */
@@ -18,10 +18,12 @@ public class NombreMystere {
         System.out.println("=== Jeu du nombre mystere ===");
         int secret = alea.nextInt(100) + 1;
         int essai = 0;
+        int nbEssais = 0;
 
         while (essai != secret) {
             System.out.print("Proposez un nombre entre 1 et 100 : ");
             essai = sc.nextInt();
+            nbEssais++;
 
             if (essai < secret) {
                 System.out.println("C'est plus !");
@@ -29,6 +31,6 @@ public class NombreMystere {
                 System.out.println("C'est moins !");
             }
         }
-        System.out.println("Bravo, vous avez trouve !");
+        System.out.println("Bravo ! Trouve en " + nbEssais + " essai(s).");
     }
 }
